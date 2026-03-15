@@ -1,31 +1,108 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>AI Playground</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teachable Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<div class="container">
+<div class="app-container">
 
-<h1>AI Playground</h1>
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="header-logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#1a73e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Teachable Machine</span>
+    </div>
+    <div class="header-status" id="model-status">
+      <span class="status-dot loading"></span>
+      <span id="status-text">Loading model...</span>
+    </div>
+  </header>
 
-<video id="webcam" autoplay playsinline width="400"></video>
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
 
-<div class="buttons">
-  <button id="captureA">Capture Class A</button>
-  <button id="captureB">Capture Class B</button>
+    <!-- LEFT: CLASSES PANEL -->
+    <div class="classes-panel" id="classes-panel">
+      <div id="class-list"></div>
+      <button class="add-class-btn" id="add-class">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add a class
+      </button>
+    </div>
+
+    <!-- CENTER: TRAINING PANEL -->
+    <div class="training-panel">
+      <div class="connector-line left-to-center"></div>
+      <div class="training-card">
+        <h3>Training</h3>
+        <div class="training-options" id="training-options">
+          <button class="train-btn" id="train-btn">Train Model</button>
+          <div class="train-status" id="train-status">Add at least 2 classes with samples to train.</div>
+        </div>
+        <div class="advanced-toggle" id="advanced-toggle">
+          Advanced <span>▼</span>
+        </div>
+        <div class="advanced-panel hidden" id="advanced-panel">
+          <div class="adv-option">
+            <label>Epochs: <span id="epoch-val">50</span></label>
+            <input type="range" min="10" max="200" value="50" id="epoch-slider">
+          </div>
+          <div class="adv-option">
+            <label>Batch Size: <span id="batch-val">16</span></label>
+            <input type="range" min="1" max="64" value="16" id="batch-slider">
+          </div>
+        </div>
+      </div>
+      <div class="connector-line center-to-right"></div>
+    </div>
+
+    <!-- RIGHT: PREVIEW PANEL -->
+    <div class="preview-panel">
+      <div class="preview-card" id="preview-card-wrapper">
+        <div class="preview-header">
+          <h3>Preview</h3>
+          <button class="export-btn" id="export-btn" disabled>Export Model</button>
+        </div>
+        <div id="preview-placeholder" class="preview-placeholder">
+          <p>You must train a model on the left before you can preview it here.</p>
+        </div>
+        <div id="preview-live" class="preview-live hidden">
+          <div class="webcam-preview-wrapper">
+            <video id="prediction-webcam" autoplay muted playsinline></video>
+          </div>
+          <div class="output-section">
+            <h4>Output</h4>
+            <div class="bars-container" id="prediction-bars"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </div>
 
-<div class="buttons">
-  <button id="start">Start Testing</button>
-  <button id="reset">Reset</button>
-</div>
-
-<h2 id="prediction">Prediction: -</h2>
-
+<!-- Webcam capture dialog for each class -->
+<div class="webcam-modal hidden" id="webcam-modal">
+  <div class="modal-inner">
+    <div class="modal-header">
+      <span id="modal-class-name">Class 1</span>
+      <button id="modal-close">×</button>
+    </div>
+    <div class="modal-webcam-wrap">
+      <video id="modal-webcam" autoplay muted playsinline></video>
+    </div>
+    <button class="modal-capture-btn" id="modal-capture">Hold to Capture</button>
+    <p class="modal-hint">Click once = 5 photos. Hold = continuous.</p>
+  </div>
 </div>
 
 <script type="module" src="/src/renderer.ts"></script>
-
 </body>
 </html>
+
